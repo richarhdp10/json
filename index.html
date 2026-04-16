@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Jugadores</title>
+</head>
+<body>
+
+    <h2>Jugadores Históricos</h2>
+    <ul id="lista-jugadores"></ul>
+
+    <button onclick="cargarLista()">Cargar Lista</button>
+
+    <script>
+        function cargarLista() {
+            // Vaciamos la lista primero
+            document.getElementById("lista-jugadores").innerHTML = "";
+
+            // Hacemos la petición al archivo JSON local
+            fetch('jugadores.json')
+                .then(response => response.json()) // Lo convertimos a un array de JavaScript
+                .then(jugadores => {
+                    // Todo el código original va AQUÍ DENTRO
+                    for (let i = 0; i < jugadores.length; i++) {
+                        let nuevoLi = document.createElement("li");
+                        nuevoLi.innerHTML = jugadores[i];
+                        nuevoLi.setAttribute("style", "color:purple");
+                        document.getElementById("lista-jugadores").appendChild(nuevoLi);
+                    }
+                })
+                .catch(error => {
+                    console.error("Hubo un error cargando el archivo JSON:", error);
+                });
+        }
+    </script>
+</body>
+</html>
